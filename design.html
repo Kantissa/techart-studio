@@ -64,6 +64,7 @@
     .card-img.landscape{aspect-ratio:4/3;}
     .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
     .card-img.contain img{object-fit:contain;padding:1.6rem;}
+    .card-img.fit img{object-fit:contain;}
     .design-card:hover .card-img img{transform:scale(1.05);}
     .card-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;}
     .card-placeholder svg{width:48px;opacity:.18;color:var(--gold);}
@@ -89,6 +90,13 @@
     .grid-section-label-line{flex:1;height:1px;background:rgba(201,146,42,.15);}
     /* Titre de projet */
     .project-label{grid-column:1/-1;display:flex;align-items:center;gap:1rem;padding:.6rem 0 .6rem .8rem;margin-top:.8rem;border-left:2px solid rgba(201,146,42,.5);}
+    .project-label.sub{margin-top:.4rem;margin-left:.2rem;}
+    /* Groupe projet : 2 projets de 2 images par ligne */
+    .project-group{grid-column:span 2;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;align-content:start;}
+    /* Catégorie (Branding Camion, Branding Carton…) */
+    .category-label{grid-column:1/-1;display:flex;align-items:center;gap:1.2rem;margin-top:1.6rem;padding-top:.4rem;}
+    .category-label-text{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:700;letter-spacing:.06em;color:var(--gold);white-space:nowrap;}
+    .category-label-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,146,42,.45),transparent);}
     .project-label-text{font-family:'Cinzel',serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--gold-light);}
     /* Projet multi-images */
     .project-card .card-img{aspect-ratio:unset;flex-direction:column;}
@@ -128,7 +136,7 @@
     .footer-copy{font-size:.72rem;color:rgba(241,235,223,.28);letter-spacing:.06em;}
     .footer-copy span{color:var(--gold);}
     .footer-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:rgba(241,235,223,.28);}
-    @media(max-width:1200px){.design-grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:1200px){.design-grid{grid-template-columns:repeat(3,1fr);}.project-group{grid-column:1/-1;}}
     @media(max-width:900px){.design-grid{grid-template-columns:repeat(2,1fr);}}
     @media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
     @media(max-width:480px){.design-grid{grid-template-columns:repeat(2,1fr);}}
@@ -248,9 +256,15 @@
       <div class="grid-section-label-line"></div>
     </div>
 
+    <!-- ── Catégorie Branding Camion ── -->
+    <div class="category-label">
+      <span class="category-label-text">Branding Camion</span>
+      <div class="category-label-line"></div>
+    </div>
+
     <!-- Titre Projet 1 -->
-    <div class="project-label">
-      <span class="project-label-text">Projet 1 — Branding Camion</span>
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 1</span>
     </div>
 
     <!-- Projet 1 — Camion -->
@@ -314,62 +328,114 @@
     </div>
 
     <!-- Titre Projet 2 -->
-    <div class="project-label">
-      <span class="project-label-text">Projet 2 — Branding Carton</span>
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 2</span>
     </div>
 
-    <!-- Projet 2 — Carton 1 -->
+    <!-- Projet 2 — Camion Ngalam -->
     <div class="design-card hoverable reveal"
-         data-title="Projet 2 Branding Carton — Visuel 1" data-cat="Design"
+         data-title="Projet 2 Branding Camion — Camion Ngalam" data-cat="Design"
+         data-desc="Camion Ngalam, publicité savonneuse colorée pour Séné Ouest Sarl."
+         data-img="assets/projet2-camion-ngalam.webp">
+      <div class="card-img landscape fit">
+        <img src="assets/projet2-camion-ngalam.webp" alt="Camion Ngalam, publicité savonneuse colorée" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 2 Branding Camion</h3>
+        <p class="card-desc">Camion Ngalam, publicité savonneuse colorée.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Camion Ngalam</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    <!-- Projet 2 — NGALAM arrière -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 2 Branding Camion — Arrière" data-cat="Design"
+         data-desc="Habillage arrière du camion Ngalam pour Séné Ouest Sarl."
+         data-img="assets/projet2-ngalam-arriere.webp">
+      <div class="card-img landscape fit">
+        <img src="assets/projet2-ngalam-arriere.webp" alt="Camion Ngalam vue arrière" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 2 Branding Camion</h3>
+        <p class="card-desc">Habillage arrière Ngalam.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Ngalam — Arrière</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    <!-- Projet 2 — NGALAM Camion 1 -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 2 Branding Camion — Camion 1" data-cat="Design"
+         data-desc="Habillage véhicule Ngalam pour Séné Ouest Sarl."
+         data-img="assets/projet2-ngalam-camion1.webp">
+      <div class="card-img landscape fit">
+        <img src="assets/projet2-ngalam-camion1.webp" alt="Camion Ngalam habillage latéral" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 2 Branding Camion</h3>
+        <p class="card-desc">Habillage latéral Ngalam.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Ngalam — Camion</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    <!-- ── Catégorie Branding Carton ── -->
+    <div class="category-label">
+      <span class="category-label-text">Branding Carton</span>
+      <div class="category-label-line"></div>
+    </div>
+
+    <div class="project-group">
+    <!-- Titre Projet 1 -->
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 1</span>
+    </div>
+
+    <!-- Projet 1 — Carton 1 -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 1 Branding Carton — Visuel 1" data-cat="Design"
          data-desc="Branding packaging carton pour Séné Ouest Sarl."
          data-img="assets/projet 2.png">
       <div class="card-img">
-        <img src="assets/projet 2.png" alt="Projet 2 Branding Carton">
+        <img src="assets/projet 2.png" alt="Projet 1 Branding Carton">
       </div>
       <div class="card-body">
         <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
-        <h3 class="card-title">Projet 2 Branding Carton</h3>
-        <p class="card-desc">Packaging carton Séné Ouest.</p>
+        <h3 class="card-title">Projet 1 Branding Carton</h3>
+        <p class="card-desc">FOOT Power — mockups cartons.</p>
       </div>
       <div class="card-overlay">
         <div class="overlay-cat">Design · Branding</div>
-        <div class="overlay-title">Branding Carton</div>
+        <div class="overlay-title">Mockups cartons</div>
         <div class="overlay-view">Voir</div>
       </div>
     </div>
 
-    <!-- Projet 2 — Carton 2 -->
+    <!-- Projet 1 — Carton 2 -->
     <div class="design-card hoverable reveal"
-         data-title="Projet 2 Branding Carton — Visuel 2" data-cat="Design"
+         data-title="Projet 1 Branding Carton — Visuel 2" data-cat="Design"
          data-desc="Branding packaging carton pour Séné Ouest Sarl."
          data-img="assets/projet 2 ..png">
       <div class="card-img">
-        <img src="assets/projet 2 ..png" alt="Projet 2 Branding Carton 2">
+        <img src="assets/projet 2 ..png" alt="Projet 1 Branding Carton 2">
       </div>
       <div class="card-body">
         <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
-        <h3 class="card-title">Projet 2 Branding Carton</h3>
-        <p class="card-desc">Packaging carton Séné Ouest.</p>
-      </div>
-      <div class="card-overlay">
-        <div class="overlay-cat">Design · Branding</div>
-        <div class="overlay-title">Branding Carton</div>
-        <div class="overlay-view">Voir</div>
-      </div>
-    </div>
-
-    <!-- Projet 2 — Carton 3 (design à plat) -->
-    <div class="design-card hoverable reveal"
-         data-title="Projet 2 Branding Carton — Design à plat" data-cat="Design"
-         data-desc="Design packaging Ngalam 18 Savons — développé à plat."
-         data-img="assets/projet 2 ...png">
-      <div class="card-img">
-        <img src="assets/projet 2 ...png" alt="Ngalam 18 Savons packaging à plat">
-      </div>
-      <div class="card-body">
-        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
-        <h3 class="card-title">Projet 2 Branding Carton</h3>
-        <p class="card-desc">Packaging Ngalam 18 Savons — à plat.</p>
+        <h3 class="card-title">Projet 1 Branding Carton</h3>
+        <p class="card-desc">FOOT Power — design à plat.</p>
       </div>
       <div class="card-overlay">
         <div class="overlay-cat">Design · Branding</div>
@@ -378,18 +444,26 @@
       </div>
     </div>
 
-    <!-- Projet 2 — Carton 4 (mockup 3D) -->
+    </div><!-- /project-group -->
+
+    <div class="project-group">
+    <!-- Titre Projet 2 -->
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 2</span>
+    </div>
+
+    <!-- Projet 2 — Ngalam 18 Savons (mockup 3D) -->
     <div class="design-card hoverable reveal"
          data-title="Projet 2 Branding Carton — Mockup 3D" data-cat="Design"
          data-desc="Mockup 3D du packaging Ngalam 18 Savons pour Séné Ouest Sarl."
-         data-img="assets/projet 2 ....png">
+         data-img="assets/projet 2 ...png">
       <div class="card-img">
-        <img src="assets/projet 2 ....png" alt="Ngalam 18 Savons mockup 3D">
+        <img src="assets/projet 2 ...png" alt="Ngalam 18 Savons mockup 3D">
       </div>
       <div class="card-body">
         <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
         <h3 class="card-title">Projet 2 Branding Carton</h3>
-        <p class="card-desc">Mockup 3D Ngalam 18 Savons.</p>
+        <p class="card-desc">Ngalam 18 Savons — mockup 3D.</p>
       </div>
       <div class="card-overlay">
         <div class="overlay-cat">Design · Branding</div>
@@ -398,45 +472,123 @@
       </div>
     </div>
 
-    <!-- Projet 2 — Carton 5 (design orange à plat) -->
+    <!-- Projet 2 — Ngalam 18 Savons (design à plat) -->
     <div class="design-card hoverable reveal"
-         data-title="Projet 2 Branding Carton — Design Orange à plat" data-cat="Design"
-         data-desc="Design packaging Ngalam Type 200 Ordinaire — développé à plat."
-         data-img="assets/projet 2 .....png">
+         data-title="Projet 2 Branding Carton — Design à plat" data-cat="Design"
+         data-desc="Design packaging Ngalam 18 Savons — développé à plat."
+         data-img="assets/projet 2 ....png">
       <div class="card-img">
-        <img src="assets/projet 2 .....png" alt="Ngalam Type 200 packaging à plat">
+        <img src="assets/projet 2 ....png" alt="Ngalam 18 Savons packaging à plat">
       </div>
       <div class="card-body">
         <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
         <h3 class="card-title">Projet 2 Branding Carton</h3>
-        <p class="card-desc">Ngalam Type 200 — design à plat.</p>
+        <p class="card-desc">Ngalam 18 Savons — design à plat.</p>
       </div>
       <div class="card-overlay">
         <div class="overlay-cat">Design · Branding</div>
-        <div class="overlay-title">Design Orange à plat</div>
+        <div class="overlay-title">Design à plat</div>
         <div class="overlay-view">Voir</div>
       </div>
     </div>
 
-    <!-- Projet 2 — Carton 6 (mockup 3D orange) -->
+    </div><!-- /project-group -->
+
+    <div class="project-group">
+    <!-- Titre Projet 3 -->
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 3</span>
+    </div>
+
+    <!-- Projet 3 — Ngalam Type 200 (mockup 3D) -->
     <div class="design-card hoverable reveal"
-         data-title="Projet 2 Branding Carton — Mockup 3D Orange" data-cat="Design"
+         data-title="Projet 3 Branding Carton — Mockup 3D" data-cat="Design"
          data-desc="Mockup 3D du packaging Ngalam Type 200 Ordinaire pour Séné Ouest Sarl."
-         data-img="assets/projet 2 ......png">
+         data-img="assets/projet 2 .....png">
       <div class="card-img">
-        <img src="assets/projet 2 ......png" alt="Ngalam Type 200 mockup 3D">
+        <img src="assets/projet 2 .....png" alt="Ngalam Type 200 mockup 3D">
       </div>
       <div class="card-body">
         <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
-        <h3 class="card-title">Projet 2 Branding Carton</h3>
+        <h3 class="card-title">Projet 3 Branding Carton</h3>
         <p class="card-desc">Ngalam Type 200 — mockup 3D.</p>
       </div>
       <div class="card-overlay">
         <div class="overlay-cat">Design · Branding</div>
-        <div class="overlay-title">Mockup 3D Orange</div>
+        <div class="overlay-title">Mockup 3D</div>
         <div class="overlay-view">Voir</div>
       </div>
     </div>
+
+    <!-- Projet 3 — Ngalam Type 200 (design à plat) -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 3 Branding Carton — Design à plat" data-cat="Design"
+         data-desc="Design packaging Ngalam Type 200 Ordinaire — développé à plat."
+         data-img="assets/projet 2 ......png">
+      <div class="card-img">
+        <img src="assets/projet 2 ......png" alt="Ngalam Type 200 packaging à plat">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 3 Branding Carton</h3>
+        <p class="card-desc">Ngalam Type 200 — design à plat.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Design à plat</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    </div><!-- /project-group -->
+
+    <div class="project-group">
+    <!-- Titre Projet 4 -->
+    <div class="project-label sub">
+      <span class="project-label-text">Projet 4</span>
+    </div>
+
+    <!-- Projet 4 — Ngalam Ori extra-moussant (mockup 3D) -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 4 Branding Carton — Mockup 3D" data-cat="Design"
+         data-desc="Mockup 3D du carton Ngalam Ori, savon extra-moussant 375 g × 24, pour Séné Ouest Sarl."
+         data-img="assets/projet4-ngalam-ori-mockup.webp">
+      <div class="card-img">
+        <img src="assets/projet4-ngalam-ori-mockup.webp" alt="Carton Ngalam Ori savon extra-moussant, mockup 3D" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 4 Branding Carton</h3>
+        <p class="card-desc">Ngalam Ori Extra-moussant — mockup 3D.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Mockup 3D</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    <!-- Projet 4 — Ngalam Ori extra-moussant (design à plat) -->
+    <div class="design-card hoverable reveal"
+         data-title="Projet 4 Branding Carton — Design à plat" data-cat="Design"
+         data-desc="Design du carton Ngalam Ori, savon extra-moussant — développé à plat."
+         data-img="assets/projet4-ngalam-ori-plat.webp">
+      <div class="card-img">
+        <img src="assets/projet4-ngalam-ori-plat.webp" alt="Carton Ngalam Ori savon extra-moussant, design à plat" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="tag tag-design">Design</span><span class="tag tag-branding">Branding</span></div>
+        <h3 class="card-title">Projet 4 Branding Carton</h3>
+        <p class="card-desc">Ngalam Ori Extra-moussant — design à plat.</p>
+      </div>
+      <div class="card-overlay">
+        <div class="overlay-cat">Design · Branding</div>
+        <div class="overlay-title">Design à plat</div>
+        <div class="overlay-view">Voir</div>
+      </div>
+    </div>
+
+    </div><!-- /project-group -->
 
     <!-- Titre Flyers Réseaux Sociaux -->
     <div class="project-label" style="margin-top:1.8rem;">
