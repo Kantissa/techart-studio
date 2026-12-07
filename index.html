@@ -9,6 +9,13 @@
       content="TechArt Studio est un atelier numérique créatif basé à Dakar, Sénégal. Design, Web, Vidéo & Social Media. De l'idée brute à l'or numérique."
     />
 
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="assets/scroll/frame_001.webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -458,76 +465,101 @@
       }
 
       /* ─── Hero ───────────────────────────────────────────────── */
+      /* Vidéo au défilement : images WebP dessinées dans un canvas */
       #hero {
         position: relative;
         width: 100%;
         height: 100vh;
-        min-height: 640px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        height: 100svh;
+        min-height: 560px;
         overflow: hidden;
         padding: 0;
+        background: #111116;
       }
-      #particles-canvas {
+      .sh-stage {
         position: absolute;
         inset: 0;
-        z-index: 0;
+      }
+      .sh-still,
+      .sh-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .sh-still {
+        object-fit: cover;
+      }
+      #hero.is-static .sh-canvas {
+        display: none;
+      }
+      .sh-shade {
+        position: absolute;
+        inset: 0;
         pointer-events: none;
-      }
-      .hero-glow {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          ellipse 70% 60% at 50% 55%,
-          rgba(201, 146, 42, 0.07) 0%,
-          transparent 70%
+        background: linear-gradient(
+          to top,
+          rgba(17, 17, 22, 0.92) 0%,
+          rgba(17, 17, 22, 0) 24%
         );
-        z-index: 1;
-        pointer-events: none;
       }
-      .hero-corner {
+      /* Liens sur les sites montrés dans la vidéo (placés par scroll-hero.js) */
+      .sh-link {
         position: absolute;
-        width: 22px;
-        height: 22px;
-        border-color: rgba(201, 146, 42, 0.25);
-        border-style: solid;
         z-index: 2;
-        pointer-events: none;
+        display: none;
+        border-radius: 10px;
+        transition: box-shadow 0.25s;
       }
-      .corner-tl {
-        top: 24px;
-        left: 24px;
-        border-width: 1px 0 0 1px;
+      .sh-link.is-on {
+        display: block;
       }
-      .corner-tr {
-        top: 24px;
-        right: 24px;
-        border-width: 1px 1px 0 0;
+      .sh-link:hover,
+      .sh-link:focus-visible {
+        outline: none;
+        box-shadow:
+          inset 0 0 0 2px var(--gold),
+          0 0 30px rgba(201, 146, 42, 0.35);
       }
-      .corner-bl {
-        bottom: 24px;
-        left: 24px;
-        border-width: 0 0 1px 1px;
+      .sh-link span {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 0.45rem 0.9rem;
+        background: var(--gold);
+        color: var(--bg);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       }
-      .corner-br {
-        bottom: 24px;
-        right: 24px;
-        border-width: 0 1px 1px 0;
+      .sh-link.sh-cta {
+        border-radius: 999px;
       }
-
-      .hero-content {
-        position: relative;
+      .sh-link.sh-cta:hover,
+      .sh-link.sh-cta:focus-visible {
+        box-shadow:
+          0 0 0 2px var(--gold),
+          0 0 36px rgba(201, 146, 42, 0.55);
+      }
+      #hero.is-static .sh-link {
+        display: none;
+      }
+      /* Bandeau bas : reste sous le logo de la 1re image */
+      .hero-overlay {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        bottom: 5vh;
         z-index: 3;
-        text-align: center;
-        padding: 2rem 1.5rem;
-        max-width: 880px;
-        will-change: transform;
-      }
-      .hero-logo {
-        width: 280px;
-        margin: 0 auto 2.2rem;
-        will-change: transform;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem 3rem;
       }
       .hero-eyebrow {
         font-family: "Montserrat", sans-serif;
@@ -536,15 +568,14 @@
         letter-spacing: 0.45em;
         text-transform: uppercase;
         color: var(--gold);
-        margin-bottom: 1.75rem;
+        margin-bottom: 0.8rem;
       }
       .hero-title {
         font-family: "Cinzel", serif;
-        font-size: clamp(2.4rem, 6vw, 4.8rem);
+        font-size: clamp(1.5rem, 2.4vw, 2.3rem);
         font-weight: 700;
-        line-height: 1.1;
+        line-height: 1.15;
         color: var(--cream);
-        margin-bottom: 0.8rem;
         text-wrap: balance;
       }
       .hero-title .italic-gold {
@@ -553,24 +584,16 @@
         color: var(--gold);
         font-size: 1.05em;
       }
-      .hero-subtitle {
-        font-family: "Cormorant Garamond", serif;
-        font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-        font-style: italic;
-        color: rgba(241, 235, 223, 0.55);
-        margin-bottom: 3rem;
-      }
       .hero-ctas {
         display: flex;
         gap: 1rem;
-        justify-content: center;
         flex-wrap: wrap;
       }
       .scroll-hint {
         position: absolute;
-        bottom: 2.2rem;
-        left: 50%;
-        transform: translateX(-50%);
+        top: 50%;
+        right: 2rem;
+        transform: translateY(-50%);
         z-index: 3;
         display: flex;
         flex-direction: column;
@@ -882,6 +905,140 @@
         color: var(--cream);
       }
 
+      /* ─── Branding & affiches : un visuel par arrêt (branding-reel.js) ── */
+      #branding {
+        padding: 0 0 2rem;
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .br-head {
+        flex: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 6.5rem 5% 0;
+      }
+      .br-head .section-title {
+        margin-bottom: 1rem;
+      }
+      .br-head .gold-rule {
+        margin-bottom: 1.75rem;
+      }
+      .br-count {
+        flex: none;
+        margin-bottom: 1.75rem;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 0.62rem;
+        letter-spacing: 0.3em;
+        color: var(--cream-dim);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .br-count b {
+        color: var(--gold);
+      }
+      .br-viewport {
+        flex: 1 1 auto;
+        min-height: 0;
+        position: relative;
+        container-type: size;
+        /* Sans JavaScript : rangée défilable avec arrêt CSS sur chaque visuel */
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .br-track {
+        list-style: none;
+        margin: 0;
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 4rem);
+        width: max-content;
+        height: 100%;
+      }
+      .br-slide {
+        flex: none;
+        scroll-snap-align: center;
+      }
+      .br-slide a {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      /* Proportions d'origine (1414 × 2000) : ni déformation ni rognage */
+      .br-slide img {
+        display: block;
+        height: 60vh;
+        height: min(100cqh - 3.6rem, 82cqw * 1.4144);
+        width: auto;
+        aspect-ratio: 1414 / 2000;
+        object-fit: contain;
+        background: var(--bg-deep);
+        box-shadow:
+          0 0 0 1px rgba(201, 146, 42, 0.15),
+          0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .br-cap {
+        width: 0;
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .br-cat {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 0.55rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .br-name {
+        font-family: "Cinzel", serif;
+        font-size: 0.95rem;
+        color: var(--cream);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Avec branding-reel.js : section épinglée, la rangée est déplacée par GSAP */
+      #branding.br-pinned .br-viewport {
+        overflow: hidden;
+        scroll-snap-type: none;
+      }
+      #branding.br-pinned .br-track {
+        will-change: transform;
+      }
+      #branding.br-pinned .br-slide {
+        opacity: 0.3;
+        transition: opacity 0.5s;
+      }
+      #branding.br-pinned .br-slide.is-active {
+        opacity: 1;
+      }
+      @media (max-width: 768px) {
+        #branding .br-head {
+          padding-top: 5.5rem;
+        }
+        #branding.br-pinned .br-track {
+          flex-direction: column;
+          width: 100%;
+          height: auto;
+          padding: 0;
+          gap: 2.5rem;
+        }
+      }
+
       /* ─── Valeurs ────────────────────────────────────────────── */
       #valeurs {
         background: rgba(0, 0, 0, 0.22);
@@ -1174,6 +1331,28 @@
         .form-row {
           grid-template-columns: 1fr;
         }
+        /* Hero mobile : canvas 16:9 pleine largeur, sans pin, texte dessous */
+        #hero {
+          height: auto;
+          min-height: 0;
+          padding: 76px 0 0;
+          background: var(--bg);
+        }
+        .sh-stage {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+        }
+        .sh-shade,
+        .scroll-hint {
+          display: none;
+        }
+        .hero-overlay {
+          position: static;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 2.25rem 5% 3rem;
+        }
       }
       @media (max-width: 520px) {
         .pf-grid {
@@ -1181,7 +1360,7 @@
         }
         .hero-ctas {
           flex-direction: column;
-          align-items: center;
+          align-items: flex-start;
         }
         .manifeste-steps {
           flex-direction: row;
@@ -1226,8 +1405,10 @@
         aria-label="TechArt Studio — Accueil"
       >
         <img
-          src="assets/logo techart.png"
-          alt="TechArt Studio Logo"
+          src="assets/web/logo-techart-96.webp"
+          width="38"
+          height="27"
+          alt=""
           aria-hidden="true"
         />
         <div class="nav-logo-text">
@@ -1298,29 +1479,54 @@
 
     <!-- ══ Hero ══════════════════════════════════════════════════ -->
     <section id="hero" aria-label="Accueil">
-      <canvas id="particles-canvas" aria-hidden="true"></canvas>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-corner corner-tl" aria-hidden="true"></div>
-      <div class="hero-corner corner-tr" aria-hidden="true"></div>
-      <div class="hero-corner corner-bl" aria-hidden="true"></div>
-      <div class="hero-corner corner-br" aria-hidden="true"></div>
-
-      <div class="hero-content">
+      <div class="sh-stage">
         <img
-          src="assets/logo techart.png"
-          class="hero-logo"
-          alt="TechArt Studio Logo"
-          aria-hidden="true"
+          class="sh-still"
+          src="assets/scroll/frame_001.webp"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          alt="Aperçu TechArt Studio : branding, affiches, sites internet, câblage réseau et photographie"
         />
+        <canvas
+          id="scroll-canvas"
+          class="sh-canvas"
+          data-frames="90"
+          aria-hidden="true"
+        ></canvas>
+        <div class="sh-shade" aria-hidden="true"></div>
+        <!-- Zones cliquables posées sur les sites de la vidéo (images 66 à 68) -->
+        <a
+          class="sh-link hoverable"
+          href="https://www.arazgroupe.com/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Voir le site Araz Groupe (nouvel onglet)"
+          ><span>Visiter le site ↗</span></a
+        >
+        <a
+          class="sh-link hoverable"
+          href="https://sene-ouest.com/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Voir le site Séné-Ouest (nouvel onglet)"
+          ><span>Visiter le site ↗</span></a
+        >
+        <!-- Bouton « Écrivez-nous » de la fin de vidéo (images 84 à 90) -->
+        <a
+          class="sh-link sh-cta hoverable"
+          href="#contact-form"
+          aria-label="Écrivez-nous : aller au formulaire de contact"
+        ></a>
+      </div>
 
-        <p class="hero-eyebrow">Atelier Numérique — Dakar, Sénégal</p>
-
-        <h1 class="hero-title">
-          De l'idée brute<br />
-          à l'<span class="italic-gold">or numérique</span>.
-        </h1>
-
-        <p class="hero-subtitle">Où la technologie rencontre l'art</p>
+      <div class="hero-overlay">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Atelier Numérique — Dakar, Sénégal</p>
+          <h1 class="hero-title">
+            De l'idée brute à l'<span class="italic-gold">or numérique</span>.
+          </h1>
+        </div>
 
         <div class="hero-ctas">
           <a href="#portfolio" class="btn-primary hoverable"
@@ -1504,7 +1710,8 @@
         >
           <div class="pf-visual">
             <img
-              src="assets/Araz.png"
+              src="assets/web/araz-800.webp"
+              loading="lazy"
               alt="Araz Groupe site web"
               style="
                 width: 100%;
@@ -1530,7 +1737,8 @@
         >
           <div class="pf-visual">
             <img
-              src="assets/projet 1 sénéouest.png"
+              src="assets/web/seneouest-camion-800.webp"
+              loading="lazy"
               alt="Branding Camion Séné Ouest"
               style="
                 width: 100%;
@@ -1556,7 +1764,8 @@
         >
           <div class="pf-visual">
             <img
-              src="assets/affiche 1.png"
+              src="assets/web/affiche-1-800.webp"
+              loading="lazy"
               alt="Camelia Savon à Carotte"
               style="
                 width: 100%;
@@ -1578,6 +1787,129 @@
         <a href="portfolio.html" class="btn-primary hoverable"
           >Voir tout le portfolio →</a
         >
+      </div>
+    </section>
+
+    <!-- ══ Branding & affiches (un visuel par arrêt : branding-reel.js) ══ -->
+    <section id="branding" aria-label="Branding et affiches">
+      <div class="br-head">
+        <div>
+          <span class="section-eyebrow">Branding &amp; affiches</span>
+          <h2 class="section-title">
+            Un visuel, <span class="italic">un arrêt</span>.
+          </h2>
+          <div class="gold-rule"></div>
+        </div>
+        <p class="br-count" aria-hidden="true">
+          <b data-br-current>01</b> / <span data-br-total>17</span>
+        </p>
+      </div>
+
+      <div class="br-viewport">
+        <ol class="br-track">
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-1-900.webp" width="900" height="1273" loading="lazy" alt="Cartons Foot Power de Séné Ouest, mockups 3D en quatre formats" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Foot Power — Mockups 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-2-900.webp" width="900" height="1273" loading="lazy" alt="Cartons Foot Power de Séné Ouest, designs à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Foot Power — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-4-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam 18 Savons, design à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam 18 Savons — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-3-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam 18 Savons, mockup 3D" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam 18 Savons — Mockup 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-6-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam Type 200, design à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam Type 200 — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-5-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam Type 200, mockup 3D" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam Type 200 — Mockup 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-1-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Camelia Savon à Carotte" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Camelia — Savon à Carotte</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-2-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Dywan Shawarma" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Dywan Shawarma</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-3-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Pizza Time" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Pizza Time</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-4-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Jeunes pour Jésus" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Jeunes pour Jésus</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-5-900.webp" width="900" height="1273" loading="lazy" alt="Affiche A.C.M Auto Clés Minutes" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">A.C.M Auto Clés Minutes</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-6-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Cabinet Dentaire Bintou Oumar" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Cabinet Dentaire Bintou Oumar</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-7-900.webp" width="900" height="1273" loading="lazy" alt="Faire-part de mariage Thomas et Elizabeth" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Faire-part Thomas &amp; Elizabeth</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-8-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Xa'waré Retrouvaille" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Xa'waré Retrouvaille</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-1-900.webp" width="900" height="1273" loading="lazy" alt="Habillage camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Habillage</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-3-900.webp" width="900" height="1273" loading="lazy" alt="Affiche FOOT Power du branding camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Affiche FOOT Power</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-2-900.webp" width="900" height="1273" loading="lazy" alt="Roll-ups du branding camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Roll-ups</span></span>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1802,6 +2134,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
     <script src="motion.js"></script>
+    <script src="scroll-hero.js"></script>
+    <script src="branding-reel.js"></script>
 
     <script>
       "use strict";
@@ -1839,95 +2173,6 @@
         document.addEventListener("mouseenter", () =>
           gsap.set([cursor, ring], { opacity: 1 }),
         );
-      })();
-
-      /* ── Particles ───────────────────────────────────────────────── */
-      (function initParticles() {
-        const canvas = document.getElementById("particles-canvas");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const GOLD = "#C9922A",
-          GOLD_L = "#E8B84B";
-        let W, H, raf;
-
-        function resize() {
-          W = canvas.width = window.innerWidth;
-          H = canvas.height = window.innerHeight;
-        }
-        window.addEventListener("resize", resize, { passive: true });
-        resize();
-
-        class Particle {
-          constructor() {
-            this.spawn();
-          }
-          spawn() {
-            this.x = Math.random() * W;
-            this.y = H + 10;
-            this.size = Math.random() * 2.2 + 0.5;
-            this.vx = (Math.random() - 0.5) * 0.45;
-            this.vy = -(Math.random() * 0.75 + 0.18);
-            this.alpha = Math.random() * 0.65 + 0.12;
-            this.rot = Math.random() * Math.PI;
-            this.drot = (Math.random() - 0.5) * 0.025;
-            this.life = 0;
-            this.max = Math.random() * 280 + 140;
-            this.isDiamond = this.size > 1.5;
-          }
-          update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            this.rot += this.drot;
-            this.life++;
-            if (this.life > this.max || this.y < -15) this.spawn();
-          }
-          draw() {
-            const a = this.alpha * Math.sin((this.life / this.max) * Math.PI);
-            ctx.save();
-            ctx.globalAlpha = a;
-            ctx.translate(this.x, this.y);
-            ctx.rotate(this.rot);
-            if (this.isDiamond) {
-              const s = this.size;
-              ctx.beginPath();
-              ctx.moveTo(0, -s * 2.2);
-              ctx.lineTo(s * 1.4, 0);
-              ctx.lineTo(0, s * 2.2);
-              ctx.lineTo(-s * 1.4, 0);
-              ctx.closePath();
-              ctx.fillStyle = GOLD;
-              ctx.fill();
-            } else {
-              ctx.beginPath();
-              ctx.arc(0, 0, this.size, 0, Math.PI * 2);
-              ctx.fillStyle = a > 0.3 ? GOLD_L : GOLD;
-              ctx.fill();
-            }
-            ctx.restore();
-          }
-        }
-
-        const particles = Array.from({ length: 75 }, () => {
-          const p = new Particle();
-          p.y = Math.random() * H;
-          p.life = Math.floor(Math.random() * p.max);
-          return p;
-        });
-
-        // Mouvement réduit : une seule image fixe, pas de boucle.
-        function tick() {
-          ctx.clearRect(0, 0, W, H);
-          particles.forEach((p) => {
-            if (!window.reduceMotion) p.update();
-            p.draw();
-          });
-          if (!window.reduceMotion) raf = requestAnimationFrame(tick);
-        }
-        tick();
-
-        document.addEventListener("visibilitychange", () => {
-          document.hidden ? cancelAnimationFrame(raf) : tick();
-        });
       })();
 
       /* ── Navbar ─────────────────────────────────────────────────── */
