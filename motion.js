@@ -106,26 +106,14 @@
     const words = split(title, "lines,words", "lines");
     const gold = $$(".italic-gold", title);
 
+    // Le défilement de la vidéo (canvas) et le fondu du texte sont dans scroll-hero.js.
     const tl = gsap.timeline({ delay: 0.15, defaults: { ease: EASE } });
     tl.fromTo(
-      ".hero-corner",
-      { opacity: 0, scale: 0 },
-      { opacity: 1, scale: 1, duration: 1.2, stagger: 0.08 },
-      0,
-    )
-      .fromTo(
-        ".hero-logo",
-        { opacity: 0, y: -20, scale: 0.92, filter: "blur(10px)" },
-        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, clearProps: "filter" },
-        0.1,
-      )
-      .fromTo(
-        ".hero-eyebrow",
-        { opacity: 0, filter: "blur(6px)", letterSpacing: "0.8em" },
-        { opacity: 1, filter: "blur(0px)", letterSpacing: "0.45em", duration: 1.2, clearProps: "filter,letterSpacing" },
-        0.45,
-      )
-      .set(title, { opacity: 1 }, 0.65);
+      ".hero-eyebrow",
+      { opacity: 0, filter: "blur(6px)", letterSpacing: "0.8em" },
+      { opacity: 1, filter: "blur(0px)", letterSpacing: "0.45em", duration: 1.2, clearProps: "filter,letterSpacing" },
+      0.45,
+    ).set(title, { opacity: 1 }, 0.65);
 
     if (words) {
       tl.from(words.words, { yPercent: 110, duration: 1.2, stagger: 0.07 }, 0.65);
@@ -142,12 +130,6 @@
       repeat: 1,
       clearProps: "textShadow",
     }, 1.5)
-      .fromTo(
-        ".hero-subtitle",
-        { opacity: 0, y: 12, filter: "blur(6px)" },
-        { opacity: 1, y: 0, filter: "blur(0px)", duration: 1, clearProps: "transform,filter" },
-        1.05,
-      )
       .set(".hero-ctas", { opacity: 1 }, 1.2)
       .from(".hero-ctas > *", {
         opacity: 0,
@@ -160,21 +142,7 @@
       .fromTo(".scroll-hint", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.6)
       .add(() => {
         if (words) words.revert();
-        gsap.to(".hero-logo", { y: -12, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
       });
-
-    // Parallax + fondu du contenu en sortie de hero
-    gsap.to(".hero-content", {
-      y: () => window.innerHeight * 0.28,
-      opacity: 0,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
-    });
-    gsap.to("#particles-canvas", {
-      y: () => window.innerHeight * 0.15,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
-    });
   }
 
   /* ── Hero portfolio ─────────────────────────────────────────── */
@@ -345,16 +313,20 @@
         s.style.strokeDasharray = len;
         s.style.strokeDashoffset = len;
       });
-      gsap.set(fills, { opacity: 0, scale: 0, transformOrigin: "center" });
-      gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 90%", once: true }, delay: 0.25 })
-        .to(strokes, {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 90%", once: true }, delay: 0.25 });
+      if (strokes.length) {
+        tl.to(strokes, {
           strokeDashoffset: 0,
           duration: 1.4,
           ease: "power2.inOut",
           stagger: 0.08,
           clearProps: "strokeDasharray,strokeDashoffset",
-        })
-        .to(fills, { opacity: 1, scale: 1, duration: 0.5, ease: EASE, stagger: 0.06, clearProps: "transform" }, "-=0.4");
+        });
+      }
+      if (fills.length) {
+        gsap.set(fills, { opacity: 0, scale: 0, transformOrigin: "center" });
+        tl.to(fills, { opacity: 1, scale: 1, duration: 0.5, ease: EASE, stagger: 0.06, clearProps: "transform" }, "-=0.4");
+      }
     });
   }
 
