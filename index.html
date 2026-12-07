@@ -882,6 +882,145 @@
         color: var(--cream);
       }
 
+      /* ─── Branding & affiches : un visuel par arrêt (branding-reel.js) ── */
+      #branding {
+        padding: 0 0 2rem;
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .br-head {
+        flex: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 6.5rem 5% 0;
+      }
+      .br-head .section-title {
+        margin-bottom: 1rem;
+      }
+      .br-head .gold-rule {
+        margin-bottom: 1.75rem;
+      }
+      .br-count {
+        flex: none;
+        margin-bottom: 1.75rem;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 0.62rem;
+        letter-spacing: 0.3em;
+        color: var(--cream-dim);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .br-count b {
+        color: var(--gold);
+      }
+      .br-viewport {
+        flex: 1 1 auto;
+        min-height: 0;
+        position: relative;
+        container-type: size;
+        /* Sans JavaScript : rangée défilable avec arrêt CSS sur chaque visuel */
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .br-track {
+        list-style: none;
+        margin: 0;
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 4rem);
+        width: max-content;
+        height: 100%;
+      }
+      .br-slide {
+        flex: none;
+        scroll-snap-align: center;
+      }
+      .br-slide a {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      /* Proportions d'origine (1414 × 2000) : ni déformation ni rognage */
+      .br-slide img {
+        display: block;
+        height: 60vh;
+        height: min(100cqh - 3.6rem, 82cqw * 1.4144);
+        width: auto;
+        aspect-ratio: 1414 / 2000;
+        object-fit: contain;
+        background: var(--bg-deep);
+        box-shadow:
+          0 0 0 1px rgba(201, 146, 42, 0.15),
+          0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .br-cap {
+        width: 0;
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .br-cat {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 0.55rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .br-name {
+        font-family: "Cinzel", serif;
+        font-size: 0.95rem;
+        color: var(--cream);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Avec branding-reel.js : section épinglée, la rangée est déplacée par GSAP */
+      #branding.br-pinned .br-viewport {
+        overflow: hidden;
+        scroll-snap-type: none;
+      }
+      #branding.br-pinned .br-track {
+        will-change: transform;
+      }
+      #branding.br-pinned .br-slide {
+        opacity: 0.3;
+        transition: opacity 0.5s;
+      }
+      #branding.br-pinned .br-slide.is-active {
+        opacity: 1;
+      }
+      @media (max-width: 768px) {
+        #branding .br-head {
+          padding-top: 5.5rem;
+        }
+        #branding.br-pinned .br-track {
+          flex-direction: column;
+          width: 100%;
+          height: auto;
+          padding: 0;
+          gap: 2.5rem;
+        }
+      }
+      @media (max-width: 768px) {
+        #branding {
+          display: none;
+        }
+      }
+
       /* ─── Valeurs ────────────────────────────────────────────── */
       #valeurs {
         background: rgba(0, 0, 0, 0.22);
@@ -1581,6 +1720,130 @@
       </div>
     </section>
 
+
+    <!-- ══ Branding & affiches (un visuel par arrêt : branding-reel.js) ══ -->
+    <section id="branding" aria-label="Branding et affiches">
+      <div class="br-head">
+        <div>
+          <span class="section-eyebrow">Branding &amp; affiches</span>
+          <h2 class="section-title">
+            Un visuel, <span class="italic">un arrêt</span>.
+          </h2>
+          <div class="gold-rule"></div>
+        </div>
+        <p class="br-count" aria-hidden="true">
+          <b data-br-current>01</b> / <span data-br-total>17</span>
+        </p>
+      </div>
+
+      <div class="br-viewport">
+        <ol class="br-track">
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-1-900.webp" width="900" height="1273" loading="lazy" alt="Cartons Foot Power de Séné Ouest, mockups 3D en quatre formats" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Foot Power — Mockups 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-2-900.webp" width="900" height="1273" loading="lazy" alt="Cartons Foot Power de Séné Ouest, designs à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Foot Power — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-4-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam 18 Savons, design à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam 18 Savons — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-3-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam 18 Savons, mockup 3D" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam 18 Savons — Mockup 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-6-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam Type 200, design à plat" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam Type 200 — À plat</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/carton-5-900.webp" width="900" height="1273" loading="lazy" alt="Carton Ngalam Type 200, mockup 3D" />
+              <span class="br-cap"><span class="br-cat">Carton</span><span class="br-name">Ngalam Type 200 — Mockup 3D</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-1-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Camelia Savon à Carotte" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Camelia — Savon à Carotte</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-2-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Dywan Shawarma" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Dywan Shawarma</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-3-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Pizza Time" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Pizza Time</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-4-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Jeunes pour Jésus" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Jeunes pour Jésus</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-5-900.webp" width="900" height="1273" loading="lazy" alt="Affiche A.C.M Auto Clés Minutes" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">A.C.M Auto Clés Minutes</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-6-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Cabinet Dentaire Bintou Oumar" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Cabinet Dentaire Bintou Oumar</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-7-900.webp" width="900" height="1273" loading="lazy" alt="Faire-part de mariage Thomas et Elizabeth" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Faire-part Thomas &amp; Elizabeth</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/affiche-8-900.webp" width="900" height="1273" loading="lazy" alt="Affiche Xa'waré Retrouvaille" />
+              <span class="br-cap"><span class="br-cat">Affiche</span><span class="br-name">Xa'waré Retrouvaille</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-1-900.webp" width="900" height="1273" loading="lazy" alt="Habillage camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Habillage</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-3-900.webp" width="900" height="1273" loading="lazy" alt="Affiche FOOT Power du branding camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Affiche FOOT Power</span></span>
+            </a>
+          </li>
+          <li class="br-slide">
+            <a href="design.html" class="hoverable">
+              <img src="assets/web/branding/camion-2-900.webp" width="900" height="1273" loading="lazy" alt="Roll-ups du branding camion Séné Ouest" />
+              <span class="br-cap"><span class="br-cat">Camion</span><span class="br-name">Séné Ouest — Roll-ups</span></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ══ Valeurs ════════════════════════════════════════════════ -->
     <section id="valeurs" aria-label="Nos valeurs">
       <span class="section-eyebrow reveal">Nos Valeurs</span>
@@ -1802,6 +2065,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
     <script src="motion.js"></script>
+    <script src="branding-reel.js"></script>
 
     <script>
       "use strict";
